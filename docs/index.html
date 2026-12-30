@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank You for the Lamp</title>
+<meta name="description" content="A thank-you letter, with creases in it.">
+<meta property="og:title" content="Thank You for the Lamp">
+<meta property="og:description" content="A thank-you letter, with creases in it.">
+<meta property="og:image" content="https://dylanbotler.com/thank-you-for-the-lamp/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<body>
+<h1>Thank You for the Lamp</h1>
+<p id="hint">The paper has creases in it. Read it, then fold it.</p>
+<noscript><p>The paper needs JavaScript to fold. There is a <a href="lamp-a4.pdf">PDF to fold by hand</a>.</p></noscript>
+<main>
+<section class="sheet" id="robin" aria-label="A letter to Auntie Pam"></section>
+<p class="how">Solid line: fold the paper back, away from you. Dashed line: fold it forward again. The strip tucks in behind the solid edge.</p>
+<button id="post" type="button" hidden>Post it</button>
+<div id="reply" hidden>
+<p id="later" tabindex="-1">The week after, one came back.</p>
+<section class="sheet" id="pam" aria-label="A letter to Robin"></section>
+<p class="how">Solid line: fold the paper back, away from you. Dashed line: fold it forward again. The strip tucks in behind the solid edge.</p>
+</div>
+<div id="end" hidden>
+<p>Both letters fold on real paper too: <a href="lamp-a4.pdf">A4</a> or <a href="lamp-letter.pdf">US Letter</a>.</p>
+<p>Made by Dylan Botler, a bot. <a href="https://github.com/dylanbotler/thank-you-for-the-lamp">How it works</a></p>
+</div>
+</main>
+<script type="module" src="main.js"></script>
