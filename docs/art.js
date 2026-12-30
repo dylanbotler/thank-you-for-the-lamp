@@ -21,10 +21,10 @@ const house = (x, y, wall, roof, smoke) => `<path fill="${wall}" d="M${x - 20} $
   <path fill="#6d4a35" d="M${x - 4} ${y}v-14h8v14"/><path fill="#ffe08a" d="M${x - 15} ${y - 20}h7v7h-7ZM${x + 8} ${y - 20}h7v7h-7Z"/>${smoke}`;
 const tree = (x, y) => `<path d="M${x} ${y}v-8"/><path fill="#9dbb7d" d="M${x} ${y - 6}q-9 -2 -5 -9q5 -10 10 0q4 7 -5 9Z"/>`;
 
-// pleats: [first line, line after] for each hidden strip
+// pleats: [first line, line after] for each hidden strip. Bends stop 5 short of the creases so the outline stays hidden
 export const road = pleats => {
   let d = 'M35 64V84', y = 84;
-  pleats.filter(p => p[1] <= 25).forEach(([a, b], k) => { d += `V${a * 28}` + wiggle(a * 28, b * 28, k); y = b * 28; });
+  pleats.filter(p => p[1] <= 25).forEach(([a, b], k) => { d += `V${a * 28 + 5}` + wiggle(a * 28 + 5, b * 28 - 5, k); y = b * 28; });
   d += 'V744';
   const trees = pleats.filter(p => p[1] <= 25).map(([a, b], k) => tree(k % 2 ? 60 : 9, a * 28 + 30)).join('');
   return `<g ${ink}><path stroke-width="13" d="${d}"/><path stroke="#d9cfba" stroke-width="9" d="${d}"/>
